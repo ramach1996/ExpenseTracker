@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Monthly Expense Tracker</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>📊 Monthly Expense Tracker</h1>
+
+<div class="controls">
+  <input type="month" id="monthPicker">
+  <input type="text" id="searchBox" placeholder="Search name / category">
+
+  <label class="pro-mode">
+    <input type="checkbox" id="proModeToggle">
+    Pro Mode
+  </label>
+</div>
+
+<form id="expenseForm">
+  <input id="title" placeholder="Expense name" required>
+  <input id="category" placeholder="Category" required>
+  <input id="amount" type="number" placeholder="Amount" required>
+
+  <select id="type">
+    <option value="planned">Planned</option>
+    <option value="unplanned">Unplanned</option>
+    <option value="misc">Miscellaneous</option>
+  </select>
+
+  <button type="submit">Add Expense</button>
+</form>
+
+<h2>🕒 Unpaid Expenses</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Type</th>
+      <th>Amount</th>
+      <th>Status</th>
+      <th class="col-edit">Edit</th>
+      <th class="col-delete">Delete</th>
+    </tr>
+  </thead>
+  <tbody id="unpaidTable"></tbody>
+</table>
+
+<h2>✅ Paid Expenses</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Type</th>
+      <th>Amount</th>
+      <th>Status</th>
+      <th class="col-edit">Edit</th>
+      <th class="col-delete">Delete</th>
+    </tr>
+  </thead>
+  <tbody id="paidTable"></tbody>
+</table>
+
+<div id="miscSection">
+  <h2>📦 Misc Details</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Amount</th>
+        <th>Date</th>
+        <th class="col-edit">Edit</th>
+        <th class="col-delete">Delete</th>
+      </tr>
+    </thead>
+    <tbody id="miscTable"></tbody>
+  </table>
+</div>
+<div id="summaryPanel" class="summary-panel">
+  <div class="summary-card"><h4>Total</h4><span id="sumTotal">₹0</span></div>
+  <div class="summary-card"><h4>Planned Paid</h4><span id="sumPlannedPaid">₹0</span></div>
+  <div class="summary-card"><h4>Planned Unpaid</h4><span id="sumPlannedUnpaid">₹0</span></div>
+  <div class="summary-card"><h4>Unplanned</h4><span id="sumUnplanned">₹0</span></div>
+  <div class="summary-card"><h4>Misc</h4><span id="sumMisc">₹0</span></div>
+</div>
+
+
+<script src="/script.js"></script>
+</body>
+</html>
