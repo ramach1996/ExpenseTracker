@@ -1,0 +1,106 @@
+{
+  "type": "div",
+  "children": [
+    {
+      "type": "form",
+      "attrs": { "id": "expenseForm", "onSubmit":"persistExpenses()" },
+      "children": [
+        { "type": "input", "attrs": { "id": "title", "type":"text", "pattern":"[a-zA-Z0-9 ]+","placeholder": "Expense name", "required": true } },
+        { "type": "input", "attrs": { "id": "category", "type":"text", "pattern":"[a-zA-Z]+","placeholder": "Category", "required": true } },
+        { "type": "input", "attrs": { "id": "amount", "type": "number", "placeholder": "Amount", "required": true } },
+        {
+          "type": "select",
+          "attrs": { "id": "type", "onChange":"ChangeExpenseType()" },
+          "children": [
+            { "type": "option", "attrs": { "value": "Planned" }, "text": "Planned" },
+            { "type": "option", "attrs": { "value": "Unplanned","selected":"true" }, "text": "Unplanned" },
+            { "type": "option", "attrs": { "value": "Miscellaneous" }, "text": "Miscellaneous" }
+          ]
+        },
+		{"type":"div","class":"plannedExpenseDiv", "attrs":{"id":"plannedExpenseDiv"},"children":
+			[{
+				"type": "input",
+				"attrs": {
+				  "type": "number",
+				  "id": "due_date", "placeholder":"Last date"
+				}
+			}]
+		},
+
+        {
+          "type": "button",
+          "attrs": { "type": "submit" },
+          "text": "Add Expense"
+        }
+      ]
+    },
+	{
+		"type":"div",
+		"children":[
+			{ "type": "label", "attrs": { "id": "Total Expense"} },
+			{ "type": "label", "attrs": { "id": "Total Planned Expense"} },
+			{ "type": "label", "attrs": { "id": "Total expense"} }
+		]
+	},
+    {
+      "type": "h2",
+      "text": "🕒 Expenses"
+    },
+    {
+      "type": "table",
+      "attrs": { "data-table": "expensesTable" },
+      "children": [
+        {
+          "type": "thead",
+          "children": [
+            {
+              "type": "tr",
+              "children": [
+                { "type": "th", "text": "Name", "sortKey": "name" },
+                { "type": "th", "text": "Category", "sortKey": "category" },
+                { "type": "th", "text": "Type", "sortKey": "type" },
+                { "type": "th", "text": "Amount" },
+                { "type": "th", "text": "Status" },
+                { "type": "th", "class":"pro-mode", "text": "Edit" },
+                { "type": "th", "class":"pro-mode", "text": "Delete" }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tbody",
+          "attrs": { "id": "expensesTable" }
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "✅ Misc Expenses"
+    },
+
+    {
+      "type": "table",
+      "attrs": { "data-table": "miscTable" },
+      "children": [
+        {
+          "type": "thead",
+          "children": [
+            {
+              "type": "tr",
+              "children": [
+                { "type": "th", "text": "Name", "sortKey": "name" },
+                { "type": "th", "text": "Amount"},
+                { "type": "th", "class":"pro-mode", "text": "Edit" },
+                { "type": "th", "class":"pro-mode", "text": "Delete" }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "tbody",
+          "attrs": { "id": "miscTable" }
+        }
+      ]
+    }
+  ]
+}

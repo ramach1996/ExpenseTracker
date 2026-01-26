@@ -26,8 +26,11 @@ public class MiscExpenses {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long misc_id;   // PK & FK
 
-    @Column(length = 500)
+    @Column(nullable = false,length=25)
     private String misc_name;
+
+    @Column(nullable = false)
+    private Double amount;
 
     @Column(name = "created_date", nullable = false)
     private LocalDate createdDate;
@@ -70,6 +73,14 @@ public class MiscExpenses {
 
 	public void setExpense(Expenses expense) {
 		this.expense = expense;
+	}
+
+	public Double getAmount() {
+		return amount;
+	}
+
+	public void setAmount(Double amount) {
+		this.amount = amount;
 	}
 
     

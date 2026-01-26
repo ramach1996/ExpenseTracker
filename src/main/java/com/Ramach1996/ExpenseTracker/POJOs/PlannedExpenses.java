@@ -1,7 +1,7 @@
 package com.Ramach1996.ExpenseTracker.POJOs;
 
-import java.time.LocalDate;
-import java.util.Date;
+import java.time.LocalDateTime;
+import java.util.List;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -10,7 +10,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -26,17 +26,20 @@ public class PlannedExpenses {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long PE_id;   // PK & FK
 
+    @Column(length=40)
     private String expense_name;
+    @Column(length=20)
     private String expense_category;
     private double expense_amount;
+//    private ExpenseFrequency frequency;
     @Column(name = "due_date")
     private int Last_date;
 
     @Column(name = "created_date")
-    private LocalDate createdDate;
+    private LocalDateTime createdDate;
 
-    @OneToOne(mappedBy = "plannedExpense", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private Expenses expense;
+    @OneToMany(mappedBy = "plannedExpense", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<Expenses> expense;
 
 	public long getPE_id() {
 		return PE_id;
@@ -62,19 +65,19 @@ public class PlannedExpenses {
 		this.expense_amount = expense_amount;
 	}
 
-	public LocalDate getCreatedDate() {
+	public LocalDateTime getCreatedDate() {
 		return createdDate;
 	}
 
-	public void setCreatedDate(LocalDate createdDate) {
+	public void setCreatedDate(LocalDateTime createdDate) {
 		this.createdDate = createdDate;
 	}
 
-	public Expenses getExpense() {
+	public List<Expenses> getExpense() {
 		return expense;
 	}
 
-	public void setExpense(Expenses expense) {
+	public void setExpense(List<Expenses> expense) {
 		this.expense = expense;
 	}
 
@@ -94,5 +97,22 @@ public class PlannedExpenses {
 		Last_date = last_date;
 	}
 
-    
+/*	public ExpenseFrequency getFrequency() {
+		return frequency;
+	}
+
+	public void setFrequency(ExpenseFrequency frequency) {
+		this.frequency = frequency;
+	}
+
+	public enum ExpenseFrequency {
+	    YEARLY,
+	    HALF_YEARLY,
+	    QUARTERLY,
+	    BI_MONTHLY,
+	    MONTHLY
+	}*/
 }
+
+
+

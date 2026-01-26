@@ -1,0 +1,55 @@
+{
+  "type": "div",
+  "children": [
+    {
+      "type": "h1",
+      "text": "📊 Monthly Expense Tracker"
+    },
+
+    {
+      "type": "div",
+      "class": "controls",
+      "children": [
+        {
+          "type": "input",
+          "attrs": {
+            "type": "month",
+            "id": "monthPicker",
+			"onChange":"getCurrentMonthExpenses()"
+          }
+        },
+        {
+          "type": "input",
+          "attrs": {
+            "type": "text",
+            "id": "searchBox",
+            "placeholder": "Search name / category"
+          }
+        },
+        {
+          "type": "label",
+          "class": "toggle",
+          "children": [
+            {
+              "type": "input",
+              "attrs": {
+                "type": "checkbox",
+                "id": "proModeToggle",
+				"onChange":"EnableProMode()"
+              }
+            },
+            {
+              "type": "span",
+              "class": "slider"
+            },
+			{
+				"type":"span",
+				"class":"labels",
+				"attrs":{"data-on":"Pro-User", "data-off":"User"}
+			}
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 package com.Ramach1996.ExpenseTracker.Controllers;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,39 +13,41 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.Ramach1996.ExpenseTracker.POJOs.Expenses;
+import com.Ramach1996.ExpenseTracker.POJOs.ReturnExpenseParams;
 import com.Ramach1996.ExpenseTracker.POJOs.ReturnParams;
+import com.Ramach1996.ExpenseTracker.Services.CommanServices;
 import com.Ramach1996.ExpenseTracker.Services.ExpenseServices;
 
 @RestController
 public class ExpenseRequestMappings {
 	@Autowired
 	private ExpenseServices ExpenseServices;
+	@Autowired
+	private CommanServices commanServices;
 
 	@RequestMapping(value="/getExpensesCount", method=RequestMethod.GET)
 	@ResponseBody
 	public ReturnParams getExpensesCount(String values) {
-		System.out.println(values);
+		commanServices.print(values);
 		return ExpenseServices.getExpensesCountForMonth(values);
 	}
 	
+	@PostMapping("/changePaymentStatus")
+	public ReturnParams ChangePaymentStatus(@RequestBody String[] values) {
+		commanServices.print(values + " - ");
+		return ExpenseServices.ChangePaymentStatus(values);
+	}
+
 	@RequestMapping(value="/getExpenses", method=RequestMethod.GET)
 	@ResponseBody
-	public List<Expenses> getExpenses(String values) {
-		System.out.println(values);
+	public ArrayList<ArrayList<ReturnExpenseParams>> getExpenses(String[] values) {
+		commanServices.print(values);
 		return ExpenseServices.getExpensesForMonth(values);
 	}
 	@RequestMapping(value="/persistExpenses", method=RequestMethod.GET)
-//	@PostMapping(value="/persistExpenses", consumes="text/plain")
 	public boolean persistExpenses(String[] values) {
-		System.out.println("1: "+values.length);
+		commanServices.print(values);
 		return ExpenseServices.persistExpenses(values);
-//		return false;
 	}
-//	@PostMapping(value="/persistExpenses")
-//	public boolean persistExpenses() {
-//		System.out.println("2: ");
-////		return ExpenseServices.persistExpenses(values);
-//		return false;
-//	}
 }
 

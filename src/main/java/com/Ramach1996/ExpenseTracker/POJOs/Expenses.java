@@ -1,8 +1,9 @@
 package com.Ramach1996.ExpenseTracker.POJOs;
 
 import java.time.LocalDate;
-import java.time.Month;
+import java.time.LocalDateTime;
 import java.time.Year;
+import java.util.List;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -15,6 +16,7 @@ import jakarta.persistence.Index;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
@@ -31,10 +33,10 @@ public class Expenses {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long expense_id;   // PK
 
-    @Column(nullable = false)
+    @Column(nullable = false,length=40)
     private String title;
 
-    @Column(nullable = false)
+    @Column(nullable = false,length=20)
     private String category;
 
     @Column(nullable = false)
@@ -44,10 +46,10 @@ public class Expenses {
     private Year expense_year;
 
     @Column(name = "expense_month", nullable = false)
-    private Month expense_month;
+    private int expense_month;
     
     @Column(name = "expense_date", nullable = false)
-    private LocalDate expenseDate;
+    private LocalDateTime expenseDate;
 
     /* ================= FK ================= */
 
@@ -68,8 +70,8 @@ public class Expenses {
     private PlannedExpenses plannedExpense;
     /* ================= CHILD RELATIONS ================= */
 
-    @OneToOne(mappedBy = "expense", cascade = CascadeType.ALL)
-    private MiscExpenses miscExpense;
+    @OneToMany(mappedBy = "expense", cascade = CascadeType.ALL)
+    private List<MiscExpenses> miscExpense;
 
     @OneToOne(mappedBy = "expense", cascade = CascadeType.ALL)
     private ExpensePaymentStatus expensePaymentStatus;
@@ -114,19 +116,19 @@ public class Expenses {
 		this.expense_year = expense_year;
 	}
 
-	public Month getExpense_month() {
+	public int getExpense_month() {
 		return expense_month;
 	}
 
-	public void setExpense_month(Month expense_month) {
+	public void setExpense_month(int expense_month) {
 		this.expense_month = expense_month;
 	}
 
-	public LocalDate getExpenseDate() {
+	public LocalDateTime getExpenseDate() {
 		return expenseDate;
 	}
 
-	public void setExpenseDate(LocalDate expenseDate) {
+	public void setExpenseDate(LocalDateTime expenseDate) {
 		this.expenseDate = expenseDate;
 	}
 
@@ -146,11 +148,11 @@ public class Expenses {
 		this.plannedExpense = plannedExpense;
 	}
 
-	public MiscExpenses getMiscExpense() {
+	public List<MiscExpenses> getMiscExpense() {
 		return miscExpense;
 	}
 
-	public void setMiscExpense(MiscExpenses miscExpense) {
+	public void setMiscExpense(List<MiscExpenses> miscExpense) {
 		this.miscExpense = miscExpense;
 	}
 

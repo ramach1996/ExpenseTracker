@@ -20,7 +20,7 @@ public class ExpenseTypes {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long ET_id;   // PK
 
-    @Column(name = "type_name", nullable = false, unique = true)
+    @Column(name = "type_name", nullable = false, unique = true, length = 25)
     private String typeName;   // planned, unplanned, misc
 
 	public Long getET_id() {

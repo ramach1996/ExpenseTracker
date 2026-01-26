@@ -1,0 +1,11 @@
+
+			{ "type": "select", "attrs": { "id": "frequency" }, "children": [
+				  { "type": "option", "attrs": { "value": "Monthly", "selected":"true" }, "text": "Monthly" },
+				  { "type": "option", "attrs": { "value": "Bi_Monthly" }, "text": "Bi-Monthly" },
+				  { "type": "option", "attrs": { "value": "Quarterly" }, "text": "Quarterly" },
+				  { "type": "option", "attrs": { "value": "Half_Yearly" }, "text": "Half_Yearly" },
+				  { "type": "option", "attrs": { "value": "Yearly" }, "text": "Yearly" }
+				]
+			}
+			
+			

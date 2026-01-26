@@ -11,6 +11,8 @@ import com.Ramach1996.ExpenseTracker.Repositories.ExpenseTypesRepository;
 public class ExpenseTypesServices {
 	@Autowired
 	private ExpenseTypesRepository expenseTypesRepository;// = new ExpensesRepository();
+	@Autowired
+	private CommanServices commanServices;
 
 	public ExpenseTypes getTypeId(String name) {
 		long id = expenseTypesRepository.findIdByName(name);
@@ -20,7 +22,7 @@ public class ExpenseTypesServices {
 			expenseTypesRepository.save(et);
 			id = et.getET_id();
 		}
-		System.out.println("ET Val: "+id);
+		commanServices.print("ET Val: "+id);
 		return expenseTypesRepository.findById(id).get();
 	}
 

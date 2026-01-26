@@ -67,7 +67,6 @@ h2 {
 /* Pro Mode badge */
 .pro-mode {
   margin-left: auto;
-  display: flex;
   align-items: center;
   gap: 6px;
   font-weight: 700;
@@ -311,4 +310,97 @@ body.pro-mode-enabled .pay-checkbox {
 
 body.pro-mode-enabled .pay-text {
   display: none;
+}
+
+/* =========================
+   TOGGLE SWITCH
+========================= */
+.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 8px;
+}
+
+.toggle input {
+  display: none;
+}
+
+.slider {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  background: #d1d5db;
+  border-radius: 999px;
+  transition: background 0.3s ease;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.toggle input:checked + .slider {
+  background: var(--success);
+}
+
+.toggle input:checked + .slider::before {
+  transform: translateX(24px);
+}
+
+/* ON / OFF text */
+.labels {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.toggle input:checked ~ .labels::after {
+  content: attr(data-on);
+  color: var(--success);
+}
+
+.toggle input:not(:checked) ~ .labels::after {
+  content: attr(data-off);
+  color: var(--success);
+}
+
+#toast {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+}
+
+.toast {
+  margin-top: 10px;
+  min-width: 220px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0,0,0,.18);
+  animation: in 0.25s ease, out 0.25s ease forwards;
+  animation-delay: 0s, var(--d);
+}
+
+.toast.success { background: #16a34a; }
+.toast.error   { background: #dc2626; }
+.toast.warn    { background: #f59e0b; color: #111; }
+.toast.info    { background: #2563eb; }
+
+@keyframes in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes out {
+  to { opacity: 0; transform: translateY(-8px); }
 }

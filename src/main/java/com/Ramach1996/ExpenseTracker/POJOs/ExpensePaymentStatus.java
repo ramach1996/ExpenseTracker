@@ -4,7 +4,6 @@ import java.time.LocalDate;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.ForeignKey;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
@@ -52,5 +51,11 @@ public class ExpensePaymentStatus {
 	}
 	public void setExpense(Expenses expense) {
 		this.expense = expense;
+	}
+	public long getExpense_id() {
+		return expense_id;
+	}
+	public void setExpense_id(long expense_id) {
+		this.expense_id = expense_id;
 	}
 }

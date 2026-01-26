@@ -19,7 +19,7 @@ public class PagesMappings {
 
 	@RequestMapping(value="/", method=RequestMethod.GET)
 	public String ram() {
-		return "ram.html";
+		return "expenses.html";
 	}
 
 	@RequestMapping(value="/current-month", method=RequestMethod.GET)
